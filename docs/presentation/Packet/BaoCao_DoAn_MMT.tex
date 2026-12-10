@@ -1,0 +1,687 @@
+\documentclass[10pt,a4paper]{article}
+
+% ==================== GÓI TIẾNG VIỆT & CẤU HÌNH TRANG ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper, top=1.75cm, bottom=1.75cm, left=1.75cm, right=1.75cm, headheight=14pt]{geometry}
+\usepackage{titlesec}
+
+% ==================== GÓI ĐỒ HỌA, BẢNG & CODE ====================
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, babel}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage[labelfont=bf, textfont=it, font=footnotesize]{caption}
+
+% ==================== MÀU SẮC CHỦ ĐẠO ====================
+\definecolor{navy}{RGB}{27,63,114}
+\definecolor{hdrgray}{RGB}{110,115,125}
+\definecolor{codebg}{RGB}{247,249,252}
+\definecolor{codeborder}{RGB}{203,213,225}
+\definecolor{tblhead}{RGB}{240,244,248}
+
+\usepackage[colorlinks=true, linkcolor=navy, urlcolor=navy, citecolor=navy]{hyperref}
+
+% ==================== ĐƯỜNG DẪN ẢNH ====================
+\graphicspath{{images/}}
+
+% ==================== CẤU HÌNH HEADER & FOOTER (ĐỒNG BỘ REPORT_SOCKET.PDF) ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{hdrgray} Đồ án Mạng Máy Tính}
+\fancyhead[R]{\small\color{hdrgray} LAN Chat \& File Sharing (P2P)}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[L]{\small\color{hdrgray} Team3p-MangMayTinh \textbar\ 25127279 -- 25127325 -- 25127527}
+\fancyfoot[R]{\small\color{hdrgray} Trang \thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ==================== CẤU HÌNH TIÊU ĐỀ SECTION & SUBSECTION ====================
+\titleformat{\section}
+    {\large\sffamily\bfseries\color{navy}}
+    {\colorbox{navy}{\textcolor{white}{\makebox[1.2em][c]{\thesection}}}}
+    {0.55em}
+    {}
+\titleformat{name=\section,numberless}
+    {\Large\sffamily\bfseries\color{navy}}
+    {}
+    {0pt}
+    {}
+\titleformat{\subsection}
+    {\normalsize\bfseries\color{navy}}
+    {\textcolor{navy}{\rule[-0.15em]{2.2pt}{1.15em}}\hspace{0.45em}\thesubsection}
+    {0.45em}
+    {}
+
+% ==================== CẤU HÌNH KHỐI CODE ====================
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    aboveskip=6pt,
+    belowskip=6pt,
+    xleftmargin=4pt,
+    xrightmargin=4pt
+}
+
+% ==================== CẤU HÌNH KHOẢNG CÁCH ====================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5.5pt}{2pt}
+\setlist[itemize]{topsep=2pt, itemsep=1pt, leftmargin=16pt}
+\setlist[enumerate]{topsep=2pt, itemsep=1pt, leftmargin=16pt}
+\setlength{\intextsep}{8pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ==================== TRANG BÌA (ĐỒNG BỘ REPORT_SOCKET.PDF) ====================
+\begin{titlepage}
+    \thispagestyle{empty}
+    % Khung viền đôi quanh trang bìa
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.1pt]
+            ($(current page.north west)+(1.2cm,-1.2cm)$)
+            rectangle
+            ($(current page.south east)+(-1.2cm,1.2cm)$);
+        \draw[line width=0.5pt]
+            ($(current page.north west)+(1.38cm,-1.38cm)$)
+            rectangle
+            ($(current page.south east)+(-1.38cm,1.38cm)$);
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace*{0.9cm}
+        {\large \bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}\\[0.3cm]
+        {\large \bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\[0.25cm]
+        {\large \bfseries KHOA CÔNG NGHỆ THÔNG TIN}
+
+        \vspace{1.6cm}
+        % File logo ĐH KHTN trong thư mục images/ là hcmus-logo.png
+        \IfFileExists{images/hcmus-logo.png}{%
+            \includegraphics[width=0.31\textwidth]{hcmus-logo.png}%
+        }{%
+            \fbox{\parbox[c][3.2cm][c]{4.8cm}{\centering\small\color{gray}[Logo Trường ĐH KHTN\\Upload \texttt{images/hcmus-logo.png}]}}%
+        }
+
+        \vspace{1.8cm}
+        {\fontsize{22}{26}\selectfont \bfseries BÁO CÁO ĐỒ ÁN}\\[0.4cm]
+        {\Large \bfseries Mạng Máy Tính}\\[0.35cm]
+        {\normalsize \bfseries LAN CHAT \& FILE SHARING (P2P) --- TCP \& UDP SOCKETS}\\[0.25cm]
+        {\normalsize \bfseries ---o0o---}
+
+        \vspace{1.2cm}
+        {\large \bfseries Giảng viên hướng dẫn:}\\[0.3cm]
+        {\normalsize Lê Ngọc Sơn}\\[0.12cm]
+        {\normalsize Nguyễn Thanh Quân}
+
+        \vspace{1.1cm}
+        {\large \bfseries Sinh viên thực hiện:}\\[0.3cm]
+        \begin{tabular}{lcl}
+            1. Ngô Gia Bảo & -- & 25127279 \\[0.18cm]
+            2. Đàng Minh Hạo & -- & 25127325 \\[0.18cm]
+            3. Lê Minh Trí & -- & 25127527 \\
+        \end{tabular}
+
+        \vfill
+        {\normalsize \bfseries THÀNH PHỐ HỒ CHÍ MINH, 12/2026}
+        \vspace*{0.6cm}
+    \end{center}
+\end{titlepage}
+
+% ==================== MỤC LỤC & BẮT ĐẦU NỘI DUNG ====================
+\setcounter{page}{1}
+{\small\tableofcontents}
+\vspace{0.3cm}
+\hrule
+\newpage
+
+% ==================== 1. TỔNG QUAN ĐỀ TÀI & MỤC TIÊU ====================
+\section{Tổng quan đề tài \& Mục tiêu}
+
+\subsection{Đặt vấn đề}
+Trong môi trường mạng nội bộ (LAN / Wi-Fi) như phòng thực hành, văn phòng hoặc ký túc xá, nhu cầu trao đổi tin nhắn nhanh và chia sẻ tập tin dung lượng lớn giữa các máy tính mà không cần kết nối Internet hay triển khai máy chủ trung tâm là rất phổ biến. Đồ án xây dựng một ứng dụng \textbf{LAN Chat \& File Sharing ngang hàng (Peer-to-Peer --- P2P)} chạy trên giao diện dòng lệnh (Command-Line Interface) bằng ngôn ngữ \textbf{Python 3.9+} và \textbf{Native Socket API}. Mọi người dùng đều chạy cùng một chương trình, tự động phát hiện nhau trong mạng cục bộ, trò chuyện song công hai chiều và truyền tải tập tin an toàn.
+
+\subsection{Lý do kết hợp cả hai giao thức UDP và TCP}
+Mục tiêu cốt lõi của đồ án là vận dụng đúng đặc tính của từng giao thức tầng giao vận (Transport Layer):
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{2.6cm}|Y|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Tiêu chí so sánh} & \textbf{UDP (\texttt{SOCK\_DGRAM}) trong đồ án} & \textbf{TCP (\texttt{SOCK\_STREAM}) trong đồ án} \\
+\hline
+\textbf{Đặc tính giao vận} & Phi kết nối (connectionless), truyền từng datagram độc lập, không đảm bảo thứ tự hay độ tin cậy, chi phí thấp, hỗ trợ \textbf{Broadcast}. & Hướng kết nối (connection-oriented), dòng byte tin cậy có thứ tự, tự động phát hiện mất gói, truyền lại và điều khiển luồng. \\
+\hline
+\textbf{Vai trò ứng dụng} & \textbf{Khám phá ngang hàng (Peer Discovery)} và cập nhật trạng thái (\texttt{online}/\texttt{away}) trên cổng cố định \texttt{9999}. & \textbf{Nhắn tin Chat 2 chiều} và \textbf{Truyền tập tin nhị phân} trên cổng TCP riêng của từng peer. \\
+\hline
+\textbf{Lý do lựa chọn} & Mọi máy phát tín hiệu hiện diện (beacon) mỗi \texttt{3 giây} tới toàn mạng LAN mà không cần biết trước IP đối phương. Mất 1 gói không ảnh hưởng vì gói sau tự bù đắp; im lặng quá \texttt{10 giây} mới đánh dấu offline. & Tin nhắn và dữ liệu file tuyệt đối không được mất mát hay đảo byte. TCP đảm bảo toàn vẹn dòng byte kết hợp tầng đóng khung (Message Framing) ở tầng ứng dụng. \\
+\hline
+\end{tabularx}
+\caption{So sánh vai trò của UDP và TCP trong hệ thống LAN Chat \& File Sharing P2P.}
+\end{table}
+
+\subsection{Phân công công việc và mức độ đáp ứng yêu cầu}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{3.4cm}|C{1.2cm}|Y|C{1.5cm}|}
+\hline
+\rowcolor{tblhead}
+\textbf{Hạng mục đề bài} & \textbf{Trọng số} & \textbf{Cài đặt thực tế trong mã nguồn} & \textbf{Kết quả} \\
+\hline
+UDP Discovery, Online List \& Status & 15\% & \texttt{src/discovery.py}: phát \texttt{HELLO} mỗi \texttt{3.0s} trên UDP \texttt{9999}, timeout \texttt{10.0s}, \texttt{/status online|away} phát tức thì, lọc self-beacon qua \texttt{peer\_id}. & Đạt 100\% \\
+\hline
+TCP Chat (2 chiều, đa peer, unread) & 20\% & \texttt{src/chat\_node.py}: kết nối song công, tái sử dụng socket, phân giải mở kết nối đồng thời, hàng đợi \texttt{unread\_messages} và \texttt{unread\_counts}. & Đạt 100\% \\
+\hline
+File Transfer có \% tiến độ, lưu chuẩn & 15\% & \texttt{src/file\_transfer.py}: chạy trên luồng và kết nối TCP riêng biệt, streaming khối \texttt{64 KB}, mốc \texttt{25--50--75--100\%}, lưu \texttt{downloads/}, kiểm tra \texttt{SHA-256}. & Đạt 100\% \\
+\hline
+Console UI không vỡ chữ khi đang gõ & 15\% & \texttt{src/main.py}: \texttt{prompt\_toolkit} (\texttt{PromptSession} + \texttt{patch\_stdout()}) kết hợp \texttt{threading.Lock()} và dấu nhắc động \texttt{[Chat: <name>] >}. & Đạt 100\% \\
+\hline
+Thiết kế Giao thức \& Message Framing & 10\% & \texttt{src/protocol.py}: Header kết thúc bằng \texttt{\textbackslash n} (\texttt{recv\_line}, tối đa \texttt{4096 B}) + payload đọc chính xác độ dài byte (\texttt{recv\_exact}). & Đạt 100\% \\
+\hline
+Xử lý lỗi \& Độ ổn định & 10\% & Peer sập không crash app, dọn \texttt{.part} khi rớt mạng/sai hash, chống Path Traversal (\texttt{../}), đổi tên trùng \texttt{\_(1)}, hỗ trợ file \texttt{0 byte}, bắt \texttt{Ctrl+C}. & Đạt 100\% \\
+\hline
+Báo cáo, Wireshark \& Kiểm thử & 15\% & Báo cáo chuẩn kỹ thuật, 16/16 unit tests tự động (\texttt{tests/}), phân tích gói tin Wireshark thực tế và kịch bản Demo 2+ máy. & Đạt 100\% \\
+\hline
+\end{tabularx}
+\caption{Đối chiếu mức độ đáp ứng yêu cầu đồ án (Repo: \url{https://github.com/bap-CROUH/Team3p-MangMayTinh}).}
+\end{table}
+
+% ==================== 2. KIẾN TRÚC HỆ THỐNG ====================
+\section{Kiến trúc hệ thống (System Architecture)}
+
+\subsection{Thiết kế 6 module phẳng và cơ chế Callback}
+Toàn bộ mã nguồn được tổ chức thành \textbf{6 file Python phẳng} trong thư mục \texttt{src/}, phân tách theo 4 tầng trách nhiệm: Cấu hình dùng chung, Tầng Giao thức \& Truyền file, Tầng Mạng P2P, và Tầng Giao diện \& Điều phối CLI. Để loại bỏ hoàn toàn lỗi tham chiếu vòng (\textit{circular import}), hệ thống áp dụng \textbf{Dependency Injection bằng Callback}:
+\begin{itemize}
+    \item Các module tầng dưới (\texttt{discovery.py}, \texttt{chat\_node.py}, \texttt{file\_transfer.py}, \texttt{protocol.py}) tuyệt đối không \texttt{import main}.
+    \item \texttt{src/main.py} đóng vai trò Composition Root: khởi tạo \texttt{ConsoleClient}, truyền hàm callback \texttt{client.ui\_print} xuống các tầng mạng, đồng thời truyền callback \texttt{file\_transfer.receive\_file} xuống \texttt{ChatNode} để phân nhánh khi có kết nối gửi file tới.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\footnotesize, >={Stealth[length=2.4mm]},
+        mod/.style={draw=#1!65!black, fill=#1!10, rounded corners=3pt, line width=0.8pt, align=center, text width=5.3cm, minimum height=1.3cm, inner sep=4pt},
+        layerbox/.style={draw=gray!55, dashed, rounded corners=6pt, fill=gray!5, inner sep=8pt},
+        ftitle/.style={font=\scriptsize\bfseries, text=gray!40!black, anchor=south west, inner sep=2pt},
+        call/.style={->, line width=0.8pt, draw=black!80},
+        cb/.style={->, dashed, line width=0.8pt, draw=red!65!black},
+        fwd/.style={->, line width=0.8pt, draw=blue!65!black},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+    ]
+        % Cau hinh dung chung
+        \node[mod=orange, text width=9.6cm] (cfg) at (0,3.25) {\textbf{\texttt{src/config.py}} --- Hằng số dùng chung\\ \texttt{UDP\_PORT=9999, BROADCAST\_INTERVAL=3.0, PEER\_TIMEOUT=10.0}\\ \texttt{CHUNK\_SIZE=65536, MAX\_HEADER\_BYTES=4096, DOWNLOAD\_DIR}};
+        % Tang giao dien
+        \node[mod=violet, text width=6.8cm] (main) at (0,0) {\textbf{\texttt{src/main.py}} --- \texttt{ConsoleClient}\\ argparse + PromptSession + patch\_stdout()\\ 8 lệnh CLI \& Graceful Shutdown};
+        % Tang mang P2P
+        \node[mod=teal] (disc) at (-3.6,-3.3) {\textbf{\texttt{src/discovery.py}} --- \texttt{DiscoveryService}\\ UDP Broadcaster / Listener / Cleaner\\ \texttt{online\_peers} (RLock)};
+        \node[mod=blue] (chat) at (3.6,-3.3) {\textbf{\texttt{src/chat\_node.py}} --- \texttt{ChatNode}\\ TCP Acceptor, phân nhánh INTRO / FILE\\ \texttt{active\_chats}, hàng đợi unread (RLock)};
+        % Tang giao thuc & truyen file
+        \node[mod=green] (proto) at (-3.6,-6.6) {\textbf{\texttt{src/protocol.py}}\\ \texttt{recv\_line()}, \texttt{recv\_exact()}\\ pack/unpack HELLO, INTRO, MSG, FILE, BYE};
+        \node[mod=green] (ft) at (3.6,-6.6) {\textbf{\texttt{src/file\_transfer.py}}\\ \texttt{send\_file()} \& \texttt{receive\_file()}\\ Kênh TCP riêng, khối 64 KB, SHA-256};
+        % Khung cac tang
+        \begin{scope}[on background layer]
+            \node[layerbox, fit=(main)] (fUI) {};
+            \node[layerbox, fit=(disc)(chat)] (fNET) {};
+            \node[layerbox, fit=(proto)(ft)] (fPRO) {};
+        \end{scope}
+        \node[ftitle] at (fUI.north west) {Tầng Giao diện \& Điều phối (TV3)};
+        \node[ftitle] at (fNET.north west) {Tầng Mạng P2P (TV1)};
+        \node[ftitle] at (fPRO.north west) {Tầng Giao thức \& Truyền File (TV2)};
+        % config -> tat ca module (lech phai tranh de nhan fUI)
+        \draw[->, dashed, line width=0.8pt, draw=orange!60!black] (1.8,0 |- cfg.south) -- (1.8,0 |- fUI.north) node[lbl, right, midway] {\texttt{import} hằng số vào cả 5 module};
+        % main <-> discovery
+        \draw[call] (-2.4,0 |- main.south) -- (-2.4,0 |- disc.north) node[lbl, left, pos=0.4] {\texttt{start()}\\ \texttt{set\_status()}};
+        \draw[cb] (-1.4,0 |- disc.north) -- (-1.4,0 |- main.south);
+        % main <-> chat_node
+        \draw[cb] (1.4,0 |- chat.north) -- (1.4,0 |- main.south);
+        \draw[call] (2.4,0 |- main.south) -- (2.4,0 |- chat.north) node[lbl, right, pos=0.4] {\texttt{open\_chat()}\\ \texttt{send\_message()}};
+        \node[lbl, text=red!60!black] at (0,-1.6) {\texttt{on\_ui\_print()}};
+        % main <-> file_transfer (duong vong ben phai)
+        \draw[call] (main.east |- 0,-0.25) -- (7.4,-0.25) -- (7.4,-6.6) -- (ft.east);
+        \node[lbl, rotate=90] at (7.4,-3.4) {\texttt{/send} $\rightarrow$ \texttt{send\_file()} (luồng riêng)};
+        \draw[cb] (ft.east |- 0,-7.0) -- (8.1,-7.0) -- (8.1,0.25) -- (main.east |- 0,0.25);
+        \node[lbl, rotate=90, text=red!60!black] at (8.1,-3.4) {\texttt{on\_ui\_print()}: tiến độ 25/50/75/100\%};
+        % chat_node -> file_transfer
+        \draw[fwd] (chat.south) -- (ft.north) node[lbl, right, midway] {Header \texttt{FILE|...} $\rightarrow$\\ \texttt{on\_incoming\_file()}};
+        % cac module -> protocol
+        \draw[call] (disc.south) -- (proto.north) node[lbl, left, midway] {\texttt{pack\_hello()}\\ \texttt{unpack\_hello()}};
+        \draw[call] (chat.south west) -- (proto.north east) node[lbl, midway] {\texttt{recv\_line()}\\ \texttt{pack\_msg()}};
+        \draw[call] (ft.west) -- (proto.east);
+        % Chu thich
+        \draw[call] (-6.4,-8.45) -- ++(0.9,0) node[right, font=\scriptsize, text=black] {Gọi hàm điều khiển};
+        \draw[cb] (-2.6,-8.45) -- ++(0.9,0) node[right, font=\scriptsize, text=black] {Callback in thông báo lên giao diện};
+        \draw[fwd] (2.9,-8.45) -- ++(0.9,0) node[right, font=\scriptsize, text=black] {Chuyển giao socket truyền file};
+    \end{tikzpicture}
+    \caption{Kiến trúc 6 module phẳng và luồng Callback chống tham chiếu vòng.}
+\end{figure}
+
+\subsection{Vai trò chi tiết của từng module}
+\begin{enumerate}
+    \item \texttt{src/config.py}: Tập trung toàn bộ hằng số hệ thống (\texttt{UDP\_PORT = 9999}, \texttt{BROADCAST\_INTERVAL = 3.0}, \texttt{PEER\_TIMEOUT = 10.0}, \texttt{CHUNK\_SIZE = 65536}, \texttt{MAX\_HEADER\_BYTES = 4096}, \texttt{DOWNLOAD\_DIR = "downloads"}).
+    \item \texttt{src/protocol.py}: Định nghĩa giao thức tầng ứng dụng và hai hàm đọc dòng byte TCP an toàn (\texttt{recv\_line}, \texttt{recv\_exact}), kết hợp \texttt{\_validate\_field()} chặn ký tự điều khiển làm gãy Header.
+    \item \texttt{src/discovery.py}: Lớp \texttt{DiscoveryService} quản lý UDP socket dùng chung (\texttt{SO\_REUSEADDR}, \texttt{SO\_REUSEPORT} nếu hệ điều hành hỗ trợ, \texttt{SO\_BROADCAST}) và bảng \texttt{online\_peers} ánh xạ \texttt{peer\_id} $\rightarrow$ metadata.
+    \item \texttt{src/chat\_node.py}: Lớp \texttt{ChatNode} quản lý TCP server socket lắng nghe trên \texttt{--port}. Khi chấp nhận kết nối mới, đọc dòng Header đầu tiên để định tuyến:
+    \begin{itemize}
+        \item Nếu bắt đầu bằng \texttt{INTRO|}: đăng ký kết nối vào \texttt{active\_chats} và tạo luồng \texttt{TCP Chat Receiver} đọc khung \texttt{MSG} / \texttt{BYE}.
+        \item Nếu bắt đầu bằng \texttt{FILE|}: chuyển quyền sở hữu socket sang callback \texttt{on\_incoming\_file} (\texttt{receive\_file()}) xử lý truyền file độc lập.
+    \end{itemize}
+    \item \texttt{src/file\_transfer.py}: Cài đặt \texttt{send\_file()} và \texttt{receive\_file()} trên kết nối TCP riêng, băm kiểm tra \texttt{SHA-256}, ghi tạm \texttt{.part} và đổi tên nguyên tử bằng \texttt{os.replace()}.
+    \item \texttt{src/main.py}: Phân tích tham số dòng lệnh (\texttt{--name}, \texttt{--port}, \texttt{--bcast}), vận hành giao diện \texttt{PromptSession} + \texttt{patch\_stdout()}, xử lý 8 lệnh CLI và dọn tài nguyên trong khối \texttt{finally}.
+\end{enumerate}
+
+% ==================== 3. MÔ HÌNH ĐA LUỒNG & ĐỒNG BỘ HÓA ====================
+\section{Mô hình đa luồng \& Đồng bộ hóa (Thread Model)}
+
+\subsection{Phân rã 8 vai trò luồng}
+Để đồng thời nhận phím gõ, phát/nghe UDP, chấp nhận TCP, đọc tin nhắn nhiều peer và truyền file mà không treo giao diện, hệ thống sử dụng mô hình đa luồng bất đồng bộ (\texttt{threading}). Mọi luồng nền chạy chế độ \texttt{daemon=True} và dừng sạch qua \texttt{threading.Event} (\texttt{\_stop\_event}) kết hợp socket timeout \texttt{0.5s}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabularx}{\textwidth}{|C{0.6cm}|p{2.7cm}|p{3.0cm}|p{2.9cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{STT} & \textbf{Tên luồng} & \textbf{Module \& Hàm} & \textbf{Sự kiện chờ} & \textbf{Nhiệm vụ cụ thể} \\
+\hline
+1 & Main Thread & \texttt{main.py} (\texttt{ConsoleClient.run}) & Bàn phím (\texttt{session.prompt}) & Đọc lệnh người dùng, điều phối 8 lệnh CLI, gửi \texttt{MSG} và dọn dẹp khi thoát. \\
+\hline
+2 & UDP Broadcaster & \texttt{discovery.py} (\texttt{\_broadcaster\_loop}) & \texttt{\_broadcast\_event} \texttt{.wait(3.0)} & Phát datagram \texttt{HELLO} mỗi \texttt{3.0s} tới cổng \texttt{9999}; đánh thức ngay khi đổi \texttt{/status}. \\
+\hline
+3 & UDP Listener & \texttt{discovery.py} (\texttt{\_listener\_loop}) & \texttt{sock.recvfrom(4096)} (timeout \texttt{0.5s}) & Giải mã \texttt{HELLO}, lọc bỏ self-beacon (\texttt{peer\_id}), cập nhật \texttt{online\_peers}. \\
+\hline
+4 & Peer Cleaner & \texttt{discovery.py} (\texttt{\_cleaner\_loop}) & \texttt{\_stop\_event.wait(1.0)} & Quét mỗi \texttt{1.0s}, xóa peer có \texttt{now - last\_seen > 10.0s} và báo offline. \\
+\hline
+5 & TCP Acceptor & \texttt{chat\_node.py} (\texttt{\_accept\_loop}) & \texttt{server\_sock.accept()} (timeout \texttt{0.5s}) & Chấp nhận kết nối mới và spawn luồng đọc dòng header đầu (\texttt{INTRO} hay \texttt{FILE}). \\
+\hline
+6 & TCP Chat Receiver \textit{(1/peer)} & \texttt{chat\_node.py} (\texttt{\_chat\_receiver\_loop}) & \texttt{recv\_line} / \texttt{recv\_exact} & Đọc \texttt{MSG}/\texttt{BYE}; in ngay nếu đang chat peer đó, ngược lại lưu \texttt{unread\_messages}. \\
+\hline
+7 & File Sender \textit{(1/lượt gửi)} & \texttt{file\_transfer.py} (\texttt{send\_file}) & Đọc \texttt{64 KB} \& \texttt{sendall()} / chờ \texttt{FILE\_OK} & Mở socket TCP độc lập gửi từng khối \texttt{64 KB}, báo \% tiến độ không chặn chat. \\
+\hline
+8 & TCP File Receiver & \texttt{file\_transfer.py} (\texttt{receive\_file}) & \texttt{conn.recv(min(64KB, remaining))} & Ghi file tạm \texttt{.part}, băm \texttt{SHA-256}, đổi tên sang \texttt{downloads/}, gửi \texttt{FILE\_OK}. \\
+\hline
+\end{tabularx}
+\caption{Phân rã mô hình đa luồng trong hệ thống.}
+\end{table}
+
+\subsection{Kiến trúc khóa đồng bộ và chiến lược chống Deadlock}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        font=\footnotesize, >={Stealth[length=2.2mm]},
+        thr/.style={draw=#1!65!black, fill=#1!10, rounded corners=2.5pt, line width=0.7pt, text width=4.2cm, align=center, minimum height=0.68cm, inner sep=3pt},
+        lock/.style={draw=#1!70!black, fill=#1!14, line width=1pt, text width=3.2cm, align=center, inner sep=4pt, font=\scriptsize},
+        layerbox/.style={draw=gray!55, dashed, rounded corners=5pt, fill=gray!5, inner sep=6pt},
+        ftitle/.style={font=\scriptsize\bfseries, text=gray!40!black, anchor=south west, inner sep=2pt},
+        lockarrow/.style={->, line width=0.9pt, draw=black!80},
+        ui/.style={->, dashed, line width=0.8pt, draw=red!65!black},
+        mainuse/.style={->, dashed, line width=0.8pt, draw=blue!65!black},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt, align=center}
+    ]
+        % Cot 1: discovery.py
+        \node[thr=teal] (tb) at (-5.7,0) {\textbf{UDP Broadcaster} (mỗi 3.0s)};
+        \node[thr=teal] (tl) at (-5.7,-0.95) {\textbf{UDP Listener} (\texttt{recvfrom})};
+        \node[thr=teal] (tc) at (-5.7,-1.9) {\textbf{Peer Cleaner} (mỗi 1.0s)};
+        % Cot 2: chat_node.py
+        \node[thr=blue] (ta) at (0,0) {\textbf{TCP Acceptor} (\texttt{accept})};
+        \node[thr=blue] (tr) at (0,-0.95) {\textbf{TCP Chat Receiver} (1 luồng/peer)};
+        % Cot 3: main.py + file_transfer.py
+        \node[thr=violet] (tm) at (5.7,0) {\textbf{Main Thread} (\texttt{PromptSession})};
+        \node[thr=violet] (ts) at (5.7,-0.95) {\textbf{File Sender} (1 luồng/lượt gửi)};
+        \node[thr=violet] (tf) at (5.7,-1.9) {\textbf{TCP File Receiver} (1 luồng/file)};
+        \begin{scope}[on background layer]
+            \node[layerbox, fit=(tb)(tl)(tc)] (fA) {};
+            \node[layerbox, fit=(ta)(tr)] (fB) {};
+            \node[layerbox, fit=(tm)(ts)(tf)] (fC) {};
+        \end{scope}
+        \node[ftitle] at (fA.north west) {\texttt{discovery.py}};
+        \node[ftitle] at (fB.north west) {\texttt{chat\_node.py}};
+        \node[ftitle] at (fC.north west) {\texttt{main.py} + \texttt{file\_transfer.py}};
+        % Khoa rieng cua tung module
+        \node[lock=teal, anchor=north] (L1) at (-5.7,-3.1) {\textbf{DiscoveryService.\_lock (RLock)}\\ \texttt{online\_peers}\\ \texttt{my\_status}};
+        \node[lock=blue, anchor=north] (L2) at (0,-3.1) {\textbf{ChatNode.\_lock (RLock)}\\ \texttt{active\_chats}, \texttt{peer\_info}\\ \texttt{current\_chat\_peer\_id}\\ \texttt{unread\_messages/counts}};
+        % Khoa man hinh dung chung
+        \node[lock=red, text width=15.4cm, font=\footnotesize] (U) at (0,-6.35) {\textbf{ConsoleClient.ui\_lock (threading.Lock)} --- bảo vệ \texttt{sys.stdout} qua \texttt{patch\_stdout()}: mọi luồng chỉ in thông báo qua callback \texttt{on\_ui\_print()}};
+        % Luong -> khoa module
+        \draw[lockarrow] (fA.south -| L1.north) -- (L1.north) node[lbl, right, midway] {\texttt{with self.\_lock}};
+        \draw[lockarrow] (fB.south -| L2.north) -- (L2.north) node[lbl, right, midway] {\texttt{with self.\_lock}};
+        % Main Thread doc/ghi trang thai
+        \draw[mainuse] (fC.south -| 3.6,0) -- (L2.east) node[lbl, right, pos=0.55, text=blue!60!black] {\texttt{open\_chat()}\\ \texttt{send\_message()}};
+        \draw[mainuse] (fC.south -| 4.4,0) -- (4.4,-5.45) -- (-5.7,-5.45) -- (L1.south);
+        \node[lbl, above, text=blue!60!black] at (-3.6,-5.45) {Main: \texttt{get\_online\_peers()}};
+        % Moi luong -> ui_lock
+        \draw[ui] (fA.south -| -7.8,0) -- (-7.8,0 |- U.north) node[lbl, midway, rotate=90, text=red!60!black] {\texttt{on\_ui\_print()}};
+        \draw[ui] (fB.south -| -2.1,0) -- (-2.1,0 |- U.north) node[lbl, pos=0.3, rotate=90, text=red!60!black] {\texttt{on\_ui\_print()}};
+        \draw[ui] (fC.south -| 5.7,0) -- (5.7,0 |- U.north) node[lbl, midway, rotate=90, text=red!60!black] {\texttt{on\_ui\_print()}};
+    \end{tikzpicture}
+    \caption{Sơ đồ các luồng thực thi song song và 3 khóa bảo vệ tài nguyên dùng chung.}
+\end{figure}
+
+Hệ thống áp dụng 3 nguyên tắc đồng bộ hóa để triệt tiêu Race Condition và Deadlock:
+\begin{enumerate}
+    \item \textbf{Phân tách miền khóa (Lock Granularity)}: Dùng 3 khóa độc lập cho 3 vùng dữ liệu riêng (\texttt{DiscoveryService.\_lock}, \texttt{ChatNode.\_lock} dạng \texttt{RLock}, và \texttt{ConsoleClient.ui\_lock} dạng \texttt{Lock}).
+    \item \textbf{Nhả khóa trước khi thực hiện I/O hoặc Callback (Lock-Free I/O)}: Mọi thao tác đọc/cập nhật trạng thái thực hiện nhanh bên trong \texttt{with self.\_lock:}, sau đó giải phóng khóa hoàn toàn trước khi gọi \texttt{conn.sendall(...)} hoặc \texttt{self.on\_ui\_print(...)}. Nhờ vậy không bao giờ xảy ra deadlock chéo giữa khóa mạng và khóa UI.
+    \item \textbf{Sao chép nông (Defensive Copy)}: Các hàm \texttt{get\_online\_peers()}, \texttt{get\_unread\_counts()}, \texttt{pop\_unread()} luôn trả bản sao mới, tránh lỗi thay đổi từ điển khi đang duyệt giữa nhiều luồng.
+\end{enumerate}
+
+% ==================== 4. THIẾT KẾ GIAO THỨC & TCP FRAMING ====================
+\section{Thiết kế Giao thức tầng ứng dụng \& TCP Framing}
+
+\subsection{Bản tin khám phá mạng UDP (Presence Beacon)}
+Trên cổng UDP cố định \texttt{9999}, mỗi nút mạng phát 1 datagram UTF-8 gồm 5 trường phân cách bởi dấu \texttt{|}:
+\begin{lstlisting}
+HELLO|<peer_id>|<name>|<tcp_port>|<status>
+# Vi du thuc te: HELLO|a70d380d|Quan|5001|online
+\end{lstlisting}
+Việc bổ sung \texttt{peer\_id} (8 ký tự hex từ \texttt{uuid.uuid4().hex[:8]}) giúp lọc chính xác gói của chính mình kể cả khi chạy nhiều cửa sổ trên cùng 1 máy (\texttt{127.0.0.1}) hoặc có hai người dùng đặt trùng tên. Hàm \texttt{unpack\_hello()} tự động bỏ qua mọi gói tin sai số trường, sai cổng (\texttt{1..65535}) hoặc sai trạng thái.
+
+\subsection{Đóng khung bản tin trên dòng byte TCP (TCP Message Framing)}
+Vì TCP là dòng byte liên tục không bảo toàn ranh giới lệnh \texttt{send()}, bên nhận có thể gặp hiện tượng \textbf{dính gói (coalescing)} hoặc \textbf{cắt mảnh (fragmentation)}. Module \texttt{src/protocol.py} giải quyết bằng cơ chế \textbf{Đóng khung lai (Line-Delimited Header + Length-Prefixed Payload)}:
+\begin{enumerate}
+    \item \texttt{recv\_line(sock, max\_bytes=4096)}: Đọc từng byte tới ký tự \texttt{\textbackslash n} (loại bỏ \texttt{\textbackslash r}) để tách dòng tiêu đề UTF-8. Giới hạn \texttt{4096 bytes} chống tràn bộ nhớ; trả \texttt{None} nếu gặp EOF sạch.
+    \item \texttt{recv\_exact(sock, n\_bytes)}: Lặp \texttt{sock.recv(n\_bytes - received)} tới khi gom đủ chính xác \texttt{n\_bytes} byte; nếu socket ngắt giữa chừng lập tức ném \texttt{ConnectionError}.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{2.8cm}|p{5.5cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Loại bản tin} & \textbf{Định dạng trên đường truyền} & \textbf{Chiều truyền \& Mục đích} \\
+\hline
+Định danh Chat (\texttt{INTRO}) & \texttt{INTRO|<peer\_id>|<name>|<tcp\_port>\textbackslash n} & Gửi ngay khi mở kết nối Chat để bên nhận biết danh tính và cổng TCP lắng nghe của người gọi. \\
+\hline
+Tin nhắn Chat (\texttt{MSG}) & \texttt{MSG|<byte\_len>\textbackslash n<utf8\_payload\_bytes>} & Đọc đúng \texttt{byte\_len} byte UTF-8; cho phép tiếng Việt, emoji, dấu \texttt{|} và xuống dòng thoải mái. \\
+\hline
+Rời phòng Chat (\texttt{BYE}) & \texttt{BYE\textbackslash n} & Đóng phiên chat lịch sự khi gõ \texttt{/leave} hoặc \texttt{/quit}, đưa đối phương về sảnh chờ. \\
+\hline
+Khởi tạo File (\texttt{FILE}) & \texttt{FILE|<sender>|<name>|<size>}\newline\texttt{|<sha256>\textbackslash n<bytes>} & Mở trên \textbf{kết nối TCP riêng}; gửi kèm kích thước byte và mã băm \texttt{SHA-256} (64 ký tự hex). \\
+\hline
+Xác nhận File (\texttt{FILE\_OK}) & \texttt{FILE\_OK\textbackslash n} & Bên nhận phản hồi sau khi ghi đủ byte, khớp \texttt{SHA-256} và đổi tên \texttt{.part} thành công. \\
+\hline
+Báo lỗi File (\texttt{FILE\_ERR}) & \texttt{FILE\_ERR|<reason>\textbackslash n} & Phản hồi khi sai mã băm hoặc lỗi ghi đĩa, đồng thời tự động xóa file tạm \texttt{.part}. \\
+\hline
+\end{tabularx}
+\caption{Đặc tả đầy đủ các khung bản tin tầng ứng dụng trên TCP.}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\footnotesize, >={Stealth[length=2.2mm]},
+        head/.style={draw=#1!65!black, fill=#1!12, rounded corners=3pt, align=center, text width=3.4cm, inner sep=4pt, line width=0.8pt},
+        msg/.style={->, line width=0.8pt, draw=black!85},
+        ret/.style={->, dashed, line width=0.8pt, draw=black!70},
+        bc/.style={->, line width=0.8pt, draw=teal!70!black},
+        mlbl/.style={font=\scriptsize, fill=white, rounded corners=1pt, inner sep=1.2pt, above=0.6pt},
+        note/.style={draw=gray!60, dashed, fill=white, rounded corners=2pt, font=\scriptsize\itshape, text width=3.0cm, align=left, inner sep=3pt},
+        ptitle/.style={anchor=west, font=\scriptsize\bfseries}
+    ]
+        % Cac giai doan (nen mau)
+        \fill[blue!6] (-8.1,-0.75) rectangle (8.5,-3.7);
+        \fill[green!7] (-8.1,-3.85) rectangle (8.5,-6.8);
+        \fill[yellow!12] (-8.1,-6.95) rectangle (8.5,-9.3);
+        \fill[red!6] (-8.1,-9.45) rectangle (8.5,-10.6);
+        \node[ptitle, text=blue!55!black] at (-8.0,-0.97) {Giai đoạn 1 --- Khám phá Peer qua UDP Broadcast (mỗi 3 giây)};
+        \node[ptitle, text=green!40!black] at (-8.0,-4.07) {Giai đoạn 2 --- Kênh Chat TCP 2 chiều (Kênh 1, cổng nguồn 61517)};
+        \node[ptitle, text=orange!70!black] at (-8.0,-7.17) {Giai đoạn 3 --- Truyền File trên kết nối TCP riêng (Kênh 2, cổng nguồn 61518)};
+        \node[ptitle, text=red!55!black] at (-8.0,-9.67) {Giai đoạn 4 --- Kết thúc phiên Chat};
+        % Doi tuong & lifeline
+        \node[head=violet] (A) at (-6.2,0) {\textbf{Peer A --- Quan}\\ TCP \texttt{:5001}};
+        \node[head=gray] (N) at (-1.2,0) {\textbf{Mạng LAN}\\ UDP Broadcast \texttt{:9999}};
+        \node[head=violet] (B) at (3.8,0) {\textbf{Peer B --- Minh}\\ TCP \texttt{:5002}};
+        \draw[gray!60, line width=0.9pt, dashed] (A.south) -- (-6.2,-10.8);
+        \draw[gray!60, line width=0.9pt, dashed] (N.south) -- (-1.2,-10.8);
+        \draw[gray!60, line width=0.9pt, dashed] (B.south) -- (3.8,-10.8);
+        % Giai doan 1
+        \draw[bc] (-6.2,-1.65) -- (-1.2,-1.65) node[mlbl, midway] {\texttt{HELLO|id\_A|Quan|5001|online}};
+        \draw[bc] (-1.2,-2.25) -- (3.8,-2.25) node[mlbl, midway] {lưu Quan vào \texttt{online\_peers}};
+        \draw[bc] (3.8,-2.85) -- (-1.2,-2.85) node[mlbl, midway] {\texttt{HELLO|id\_B|Minh|5002|online}};
+        \draw[bc] (-1.2,-3.45) -- (-6.2,-3.45) node[mlbl, midway] {lưu Minh vào \texttt{online\_peers}};
+        \node[note] at (6.75,-2.55) {Gói tự gửi bị lọc bằng \texttt{peer\_id}; im lặng quá 10s $\rightarrow$ offline.};
+        % Giai doan 2
+        \draw[msg] (-6.2,-4.75) -- (3.8,-4.75) node[mlbl, midway] {TCP 3-Way Handshake: \texttt{SYN} $\rightarrow$ \texttt{SYN,ACK} $\rightarrow$ \texttt{ACK}};
+        \draw[msg] (-6.2,-5.35) -- (3.8,-5.35) node[mlbl, midway] {\texttt{INTRO|id\_A|Quan|5001\textbackslash n}};
+        \draw[msg] (-6.2,-5.95) -- (3.8,-5.95) node[mlbl, midway] {\texttt{MSG|67\textbackslash n} + nội dung UTF-8 tiếng Việt};
+        \draw[ret] (3.8,-6.55) -- (-6.2,-6.55) node[mlbl, midway] {\texttt{MSG|66\textbackslash n} + phản hồi};
+        \node[note] at (6.75,-5.65) {\texttt{INTRO} $\rightarrow$ đăng ký \texttt{active\_chats}. Nếu B đang chat người khác, \texttt{MSG} vào hàng đợi unread.};
+        % Giai doan 3
+        \draw[msg] (-6.2,-7.85) -- (3.8,-7.85) node[mlbl, midway] {Kết nối TCP mới + \texttt{FILE|Quan|README.md|20272|<sha256>\textbackslash n}};
+        \draw[msg] (-6.2,-8.45) -- (3.8,-8.45) node[mlbl, midway] {Dữ liệu nhị phân từng khối 64 KB (Kênh 1 vẫn chat song song)};
+        \draw[ret] (3.8,-9.05) -- (-6.2,-9.05) node[mlbl, midway] {\texttt{FILE\_OK\textbackslash n} --- đóng Kênh 2};
+        \node[note] at (6.75,-8.45) {\texttt{FILE} $\rightarrow$ \texttt{receive\_file()}: ghi \texttt{.part}, khớp SHA-256, \texttt{os.replace()}.};
+        % Giai doan 4
+        \draw[msg] (-6.2,-10.35) -- (3.8,-10.35) node[mlbl, midway] {\texttt{BYE\textbackslash n} (\texttt{/leave}) --- đóng Kênh 1};
+        \node[note] at (6.75,-10.1) {Xóa \texttt{active\_chats[id\_A]}, B về sảnh chờ.};
+    \end{tikzpicture}
+    \caption{Sơ đồ tuần tự trao đổi bản tin P2P (UDP Discovery, TCP Chat và Dedicated File Stream).}
+\end{figure}
+
+% ==================== 5. GIAO DIỆN CONSOLE & CLI ====================
+\section{Thiết kế Giao diện dòng lệnh \& Chống đè chữ (Console UI)}
+
+\subsection{Cơ chế giữ nguyên dòng đang gõ khi có tin nhắn đến}
+Nhằm đáp ứng Mục 4.3 của đề bài trên cả Windows, macOS và Linux, nhóm dùng \texttt{prompt\_toolkit} (\texttt{PromptSession} + \texttt{patch\_stdout()}) kết hợp khóa \texttt{ui\_lock}:
+\begin{itemize}
+    \item Vòng lặp nhập liệu nằm trong \texttt{with patch\_stdout():} và gọi \texttt{session.prompt(self.get\_prompt\_text)}.
+    \item Mọi luồng nền đều in thông báo thông qua callback \texttt{client.ui\_print(msg)} được bọc bởi \texttt{with self.ui\_lock:}.
+    \item \texttt{patch\_stdout()} tự động xóa dòng prompt hiện tại (tương đương \texttt{\textbackslash r\textbackslash 033[K}), chèn tin nhắn mới ở phía trên, sau đó vẽ lại nguyên vẹn dấu nhắc động (\texttt{> } ở sảnh chờ hoặc \texttt{[Chat: Minh] > } khi đang trò chuyện) cùng phần văn bản người dùng đang gõ dở.
+\end{itemize}
+
+\subsection{Bộ 8 lệnh CLI và tham số khởi chạy}
+Chương trình khởi chạy bằng lệnh: \texttt{python src/main.py --name <Ten> [--port <Cong>] [--bcast <Broadcast>]}, trong đó \texttt{validate\_name} cấm chuỗi rỗng và cấm \texttt{|}, \texttt{\textbackslash n}, \texttt{\textbackslash r}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{3.6cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Lệnh CLI} & \textbf{Chức năng \& Hành vi xử lý} \\
+\hline
+\texttt{/list} & Liệt kê các peer online đánh số \texttt{1, 2, ...}, kèm \texttt{(IP:Port)}, \texttt{[online/away]} và \texttt{(N unread)}. \\
+\hline
+\texttt{/chat <name|number>} & Mở/chuyển phòng chat theo tên hoặc số thứ tự; tự động xả toàn bộ tin \texttt{unread} đang chờ. \\
+\hline
+\texttt{<văn bản thường>} & Gửi tin nhắn tới bạn chat hiện tại (báo hướng dẫn nếu đang ở sảnh chờ). \\
+\hline
+\texttt{/send <file\_path>} & Tự gỡ dấu ngoặc kép khi kéo thả file, tạo luồng \texttt{File Sender} riêng truyền file không nghẽn chat. \\
+\hline
+\texttt{/leave} & Gửi \texttt{BYE\textbackslash n}, đóng phiên chat hiện tại và quay về sảnh chờ \texttt{> }. \\
+\hline
+\texttt{/status <online|away>} & Đổi trạng thái và đánh thức \texttt{UDP Broadcaster} phát \texttt{HELLO} ngay lập tức. \\
+\hline
+\texttt{/help} & In bảng hướng dẫn nhanh 8 lệnh CLI. \\
+\hline
+\texttt{/quit} & Thoát an toàn; khối \texttt{finally} dừng UDP, gửi \texttt{BYE\textbackslash n} tới mọi peer và xóa sạch file \texttt{*.part}. \\
+\hline
+\end{tabularx}
+\caption{Danh sách 8 lệnh điều khiển dòng lệnh của ứng dụng.}
+\end{table}
+
+% ==================== 6. CÁC VẤN ĐỀ KỸ THUẬT & GIẢI PHÁP ====================
+\section{Các vấn đề kỹ thuật gặp phải và Giải pháp}
+
+\begin{enumerate}
+    \item \textbf{Dính gói, cắt mảnh TCP và lỗi ký tự tiếng Việt / dấu \texttt{|}}: Dùng \texttt{recv\_line()} (giới hạn \texttt{4096 B}) kết hợp \texttt{recv\_exact()} đọc đúng số byte UTF-8; \texttt{\_validate\_field()} chặn \texttt{|}, \texttt{\textbackslash n}, \texttt{\textbackslash r} ở các trường Header trong khi payload \texttt{MSG} truyền nhị phân tự do.
+    \item \textbf{Tranh chấp kết nối kép khi hai peer cùng gõ \texttt{/chat} (Simultaneous Open)}: Nếu hai bên mở socket sang nhau cùng lúc sẽ sinh 2 kết nối song song. Trong \texttt{ChatNode.\_register\_chat()}, nhóm cài đặt thuật toán phân giải tất định theo \texttt{peer\_id} để cả hai đầu luôn hội tụ về đúng 1 socket vật lý duy nhất:
+\begin{lstlisting}[language=Python]
+preferred = "outgoing" if self.peer_id < peer_id else "incoming"
+\end{lstlisting}
+    \item \textbf{Định danh peer trên cùng 1 máy (\texttt{127.0.0.1}) và Ephemeral Port}: Vì cổng nguồn client do hệ điều hành cấp ngẫu nhiên, hệ thống gắn \texttt{peer\_id} và bắt buộc gửi gói \texttt{INTRO} ngay sau khi kết nối TCP; đồng thời bật \texttt{SO\_REUSEADDR} (và \texttt{SO\_REUSEPORT} trên macOS/Linux) khi bind UDP \texttt{9999}.
+    \item \textbf{Card mạng ảo (WSL, VMware, VPN) và Firewall chặn \texttt{255.255.255.255}}: Bổ sung cờ \texttt{--bcast} cho phép chỉ định \texttt{127.255.255.255} khi test offline 1 máy hoặc địa chỉ broadcast của subnet Wi-Fi (ví dụ \texttt{192.168.1.255}) khi chạy trên LAN thật.
+    \item \textbf{Nghẽn luồng Chat (Head-of-Line Blocking) và tràn RAM khi gửi file lớn}: Tách biệt hoàn toàn socket Chat và socket File bằng cách phân nhánh ngay từ dòng Header đầu (\texttt{INTRO|} vs \texttt{FILE|}), đồng thời đọc/ghi từng khối \texttt{CHUNK\_SIZE = 65536} (64 KB) giữ bộ nhớ tiêu thụ hằng số $O(1)$.
+    \item \textbf{File nhận dở, sai lệch dữ liệu, trùng tên, file 0 byte và Path Traversal (\texttt{../})}: Ghi tạm \texttt{.part} kết hợp băm \texttt{SHA-256} trực tuyến rồi \texttt{os.replace()} khi khớp; xóa \texttt{.part} trong \texttt{finally} và khi thoát app; \texttt{\_sanitize\_filename()} chuẩn hóa cả \texttt{\textbackslash} và \texttt{/}; \texttt{\_resolve\_unique\_path()} tự đánh số \texttt{\_(1)}; xử lý riêng \texttt{file\_size == 0} tránh \texttt{ZeroDivisionError}.
+    \item \textbf{Trôi màn hình chat khi in tiến độ gửi/nhận file}: Chỉ in thông báo tại các mốc \texttt{25\%, 50\%, 75\%, 100\%} thay vì in sau mỗi chunk 64 KB.
+\end{enumerate}
+
+% ==================== 7. PHÂN TÍCH GÓI TIN WIRESHARK ====================
+\section{Phân tích gói tin mạng bằng Wireshark}
+
+Nhóm chạy thử nghiệm trực tiếp 2 nút mạng \texttt{Quan} (TCP \texttt{:5001}, \texttt{peer\_id = a70d380d}) và \texttt{Minh} (TCP \texttt{:5002}, \texttt{peer\_id = c584395f}) trên máy IP \texttt{192.168.1.38} (broadcast \texttt{192.168.1.255}), bắt toàn bộ lưu lượng bằng Wireshark/\texttt{tshark} trên giao diện Wi-Fi (\texttt{en0}) và Loopback (\texttt{lo0}), lưu tại \texttt{docs/wireshark/lan\_chat\_capture.pcapng} (tổng cộng \textbf{643 gói tin}).
+
+\subsection{Phân tích gói tin UDP Broadcast Discovery (Cổng 9999)}
+\textbf{Bộ lọc hiển thị (Display Filter):} \texttt{udp.port == 9999 and eth} (10 gói UDP Broadcast qua Wi-Fi \texttt{en0}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{udp_broadcast_9999.png}
+    \caption{Gói tin UDP Broadcast cổng 9999 trên Wireshark (Frame 27 --- \texttt{HELLO|a70d380d|Quan|5001|online}).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\footnotesize
+\begin{tabularx}{\textwidth}{|C{0.85cm}|C{1.45cm}|C{1.65cm}|p{4.35cm}|C{1.65cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Frame} & \textbf{Time (s)} & \textbf{$\Delta t$ peer (s)} & \textbf{Source $\rightarrow$ Destination} & \textbf{UDP Len} & \textbf{Payload (UTF-8)} \\
+\hline
+26 & \texttt{2.573445} & --- & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{39 B (31 B)} & \texttt{HELLO|c584395f|Minh|5002|online} \\
+\hline
+27 & \texttt{2.573521} & --- & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{39 B (31 B)} & \texttt{HELLO|a70d380d|Quan|5001|online} \\
+\hline
+59 & \texttt{5.575105} & \texttt{3.002} & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{39 B (31 B)} & \texttt{HELLO|c584395f|Minh|5002|online} \\
+\hline
+60 & \texttt{5.575798} & \texttt{3.002} & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{39 B (31 B)} & \texttt{HELLO|a70d380d|Quan|5001|online} \\
+\hline
+562 & \texttt{8.580444} & \texttt{3.005} & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{39 B (31 B)} & \texttt{HELLO|a70d380d|Quan|5001|online} \\
+\hline
+594 & \texttt{11.302761} & \textbf{2.722} \textit{(tức thì)} & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{37 B (29 B)} & \texttt{HELLO|a70d380d|Quan|5001|away} \\
+\hline
+634 & \texttt{14.308346} & \texttt{3.006} & \texttt{192.168.1.38:9999} $\rightarrow$ \texttt{.255:9999} & \texttt{37 B (29 B)} & \texttt{HELLO|a70d380d|Quan|5001|away} \\
+\hline
+\end{tabularx}
+\caption{Thống kê các gói tin UDP Broadcast thực tế bắt được trên cổng 9999.}
+\end{table}
+
+\textbf{Giải thích chi tiết (Frame 27 --- 73 bytes on wire):}
+\begin{itemize}
+    \item \textbf{Ethernet II}: MAC nguồn \texttt{fa:18:83:36:07:a7}, MAC đích quảng bá tầng 2 \texttt{ff:ff:ff:ff:ff:ff} (Broadcast).
+    \item \textbf{IPv4 \& UDP}: IP nguồn \texttt{192.168.1.38} $\rightarrow$ broadcast \texttt{192.168.1.255}; cổng \texttt{9999 $\rightarrow$ 9999}; độ dài UDP \texttt{39 bytes} gồm \texttt{8 bytes} Header và \texttt{31 bytes} payload, không có quá trình bắt tay.
+    \item \textbf{Chu kỳ \& phản hồi tức thì}: Các gói lặp đúng chu kỳ $\approx 3.00\text{s}$ (\texttt{2.574s $\rightarrow$ 5.576s $\rightarrow$ 8.580s}). Khi \texttt{Quan} gõ \texttt{/status away}, \texttt{broadcast\_now()} phát ngay Frame 594 sau chỉ \texttt{2.722s} với payload rút gọn còn \texttt{29 bytes}.
+\end{itemize}
+
+\subsection{Phân tích bắt tay 3 bước TCP (3-Way Handshake), Chat và Truyền File}
+\textbf{Bộ lọc hiển thị (Display Filter):} \texttt{tcp.port == 5002} (32 gói tin TCP gồm 2 kết nối độc lập tới cổng \texttt{5002} của Minh).
+
+\begin{figure}[H]
+    \centering
+    \vspace{2pt}
+    \includegraphics[width=0.94\textwidth]{tcp_3way_handshake.png}
+    \caption{Bắt tay 3 bước TCP (\texttt{SYN $\rightarrow$ SYN, ACK $\rightarrow$ ACK}), kênh Chat (\texttt{61517}) và kênh File (\texttt{61518}).}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\footnotesize
+\begin{tabularx}{\textwidth}{|C{1.0cm}|C{1.4cm}|C{2.0cm}|C{1.7cm}|C{0.7cm}|C{0.9cm}|C{0.8cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Frame} & \textbf{Time (s)} & \textbf{Src $\rightarrow$ Dst} & \textbf{Cờ TCP} & \textbf{Seq} & \textbf{Ack} & \textbf{Len} & \textbf{Nội dung tầng ứng dụng / Ý nghĩa} \\
+\hline
+46 & \texttt{4.512282} & \texttt{61517$\rightarrow$5002} & \texttt{[SYN]} & 0 & --- & 0 & \textbf{Bước 1 (Handshake)}: Quan mở Kênh Chat 1 \\
+\hline
+47 & \texttt{4.512649} & \texttt{5002$\rightarrow$61517} & \texttt{[SYN, ACK]} & 0 & 1 & 0 & \textbf{Bước 2}: Minh chấp nhận trên cổng \texttt{5002} \\
+\hline
+48 & \texttt{4.512685} & \texttt{61517$\rightarrow$5002} & \texttt{[ACK]} & 1 & 1 & 0 & \textbf{Bước 3}: Hoàn tất (\texttt{ESTABLISHED} sau \texttt{0.40ms}) \\
+\hline
+49 & \texttt{4.512711} & \texttt{61517$\rightarrow$5002} & \texttt{[PSH, ACK]} & 1 & 1 & 25 & \texttt{INTRO|a70d380d|Quan|5001\textbackslash n} \\
+\hline
+51 & \texttt{4.512724} & \texttt{5002$\rightarrow$61517} & \texttt{[ACK]} & 1 & 26 & 0 & Xác nhận đủ \texttt{25 B} (\texttt{1 + 25 = 26}) \\
+\hline
+62 & \texttt{6.087353} & \texttt{61517$\rightarrow$5002} & \texttt{[PSH, ACK]} & 26 & 1 & 74 & \texttt{MSG|67\textbackslash n} (tin nhắn thử nghiệm tiếng Việt) \\
+\hline
+63 & \texttt{6.087417} & \texttt{5002$\rightarrow$61517} & \texttt{[ACK]} & 1 & 100 & 0 & Xác nhận đủ \texttt{74 B} (\texttt{26 + 74 = 100}) \\
+\hline
+72 & \texttt{7.433626} & \texttt{61517$\rightarrow$5002} & \texttt{[PSH, ACK]} & 100 & 1 & 73 & \texttt{MSG|66\textbackslash n} (báo chuẩn bị gửi \texttt{README.md}) \\
+\hline
+73 & \texttt{7.433655} & \texttt{5002$\rightarrow$61517} & \texttt{[ACK]} & 1 & 173 & 0 & Xác nhận đủ \texttt{73 B} (\texttt{100 + 73 = 173}) \\
+\hline
+563--565 & \texttt{8.776250} & \texttt{61518$\rightarrow$5002} & \texttt{SYN/ACK} & 0$\rightarrow$1 & 0$\rightarrow$1 & 0 & \textbf{Handshake mới} trên cổng \texttt{61518} (Kênh File 2) \\
+\hline
+567 & \texttt{8.776930} & \texttt{61518$\rightarrow$5002} & \texttt{[PSH, ACK]} & 1 & 1 & 91 & \texttt{FILE|Quan|README.md|20272|<sha256>\textbackslash n} \\
+\hline
+569--570 & \texttt{8.777040} & \texttt{61518$\rightarrow$5002} & \texttt{[ACK]} / \texttt{[PSH, ACK]} & 92 & 1 & 20272 & Dữ liệu \texttt{README.md} (\texttt{16,332 B + 3,940 B}) \\
+\hline
+573 & \texttt{8.778509} & \texttt{5002$\rightarrow$61518} & \texttt{[PSH, ACK]} & 1 & 20364 & 8 & \texttt{FILE\_OK\textbackslash n} (khớp \texttt{SHA-256}), đóng Kênh File \\
+\hline
+615 & \texttt{13.133510} & \texttt{61517$\rightarrow$5002} & \texttt{[PSH, ACK]} & 173 & 1 & 4 & \texttt{BYE\textbackslash n} khi \texttt{/leave}, khép Kênh Chat (\texttt{FIN, ACK}) \\
+\hline
+\end{tabularx}
+\caption{Diễn biến các gói tin TCP thực tế của phiên Chat và phiên Truyền File.}
+\end{table}
+
+\textbf{Nhận xét kỹ thuật:} Số \texttt{Ack} phía nhận tăng đúng bằng tổng số byte đã truyền (\texttt{1 $\rightarrow$ 26 $\rightarrow$ 100 $\rightarrow$ 173 $\rightarrow$ 177}), khẳng định độ tin cậy của TCP. Đặc biệt, Wireshark ghi nhận rõ hai cổng nguồn ephemeral độc lập (\texttt{61517} cho Chat và \texttt{61518} cho File), chứng minh kiến trúc truyền file không làm tắc nghẽn luồng chat.
+
+% ==================== 8. KIỂM THỬ & DEMO ====================
+\section{Kiểm thử hệ thống \& Kịch bản Demo}
+
+\subsection{Kết quả kiểm thử tự động (Unit Tests)}
+Chạy bộ kiểm thử bằng \texttt{python -m unittest discover -s tests -v} trên Python \texttt{3.12}, \texttt{prompt\_toolkit} đạt kết quả: \textbf{\texttt{Ran 16 tests -- OK} (16/16 --- 100\%)}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabularx}{\textwidth}{|p{3.8cm}|C{1.2cm}|Y|}
+\hline
+\rowcolor{tblhead}
+\textbf{Tệp kiểm thử} & \textbf{Số test} & \textbf{Các ca kiểm thử cốt lõi đã xác minh} \\
+\hline
+\texttt{tests/test\_protocol.py} & 7 & Dính 2 gói \texttt{MSG} trong 1 lần \texttt{sendall}; cắt lẻ gửi từng 1 byte chứa tiếng Việt UTF-8, emoji, \texttt{|}, \texttt{\textbackslash n}; vượt \texttt{max\_bytes}; EOF giữa chừng; đóng/mở \texttt{HELLO}, \texttt{INTRO}, \texttt{BYE}, \texttt{FILE}. \\
+\hline
+\texttt{tests/test\_file\_transfer.py} & 5 & File rỗng \texttt{0 byte}; file nhị phân \texttt{300 KB} khớp \texttt{SHA-256} và đổi tên trùng \texttt{\_(1)}; chặn Path Traversal \texttt{../../evil}; ngắt socket giữa chừng tự xóa \texttt{.part}; sai \texttt{SHA-256} trả \texttt{FILE\_ERR}. \\
+\hline
+\texttt{tests/test\_main.py} & 4 & Validate tham số \texttt{--name}, \texttt{--port}, \texttt{--bcast}; quy trình tích hợp đủ 8 lệnh CLI và dấu nhắc động; \texttt{cleanup\_partial\_downloads()} xóa đúng \texttt{*.part}. \\
+\hline
+\end{tabularx}
+\caption{Tổng hợp 16 kịch bản kiểm thử tự động.}
+\end{table}
+
+\subsection{Kịch bản Demo trực tiếp trên 2+ máy tính (10 phút)}
+\begin{enumerate}
+    \item \textbf{Khám phá LAN (UDP)}: Chạy trên 2--3 máy chung Wi-Fi (hoặc 3 terminal cục bộ với \texttt{--port 5001..5003}), kiểm tra tự động hiện online trong $\le 3\text{s}$ và kiểm tra lệnh \texttt{/list}.
+    \item \textbf{Trạng thái \& Timeout}: Đổi \texttt{/status away} thấy cập nhật ngay; tắt đột ngột 1 máy (\texttt{Ctrl+C}) và kiểm tra tự động báo offline sau \texttt{10 giây}.
+    \item \textbf{Chat 2 chiều, chống đè chữ \& Unread (TCP)}: Mở \texttt{/chat}, gõ dở câu khi tin nhắn đến để kiểm chứng không vỡ dòng; nhận 2 tin từ peer thứ ba hiện \texttt{(2 unread)} và xả đủ khi chuyển phòng chat.
+    \item \textbf{Truyền File song song Chat}: Gửi file dung lượng lớn bằng \texttt{/send}, vừa xem tiến độ \texttt{25\% $\rightarrow$ 100\%} vừa nhắn tin bình thường; kiểm tra file trong \texttt{downloads/} khớp \texttt{SHA-256}.
+    \item \textbf{Xử lý lỗi \& Wireshark}: Thử lệnh sai, file không tồn tại, ngắt kết nối đột ngột (không crash, không rác \texttt{.part}) và trình chiếu trực tiếp Wireshark.
+\end{enumerate}
+
+% ==================== 9. KẾT LUẬN & HƯỚNG PHÁT TRIỂN ====================
+\section{Kết luận \& Hướng phát triển}
+Đồ án đã hoàn thiện đầy đủ ứng dụng \textbf{LAN Chat \& File Sharing P2P} sử dụng thuần Native Socket API cho cả UDP và TCP, đáp ứng trọn vẹn các yêu cầu về khám phá ngang hàng không cần server, trò chuyện song công đa phiên có hộp thư chờ, truyền file kênh riêng bảo toàn dữ liệu bằng \texttt{SHA-256}, giao diện Console chống đè chữ và độ ổn định cao trước các ca lỗi mạng.
+
+Trong tương lai, hệ thống có thể mở rộng thêm: (1) \textbf{Mã hóa đường truyền TLS/SSL} bảo vệ tin nhắn trên Wi-Fi công cộng; (2) \textbf{Truyền file tiếp nối (Resumable Transfer)} từ byte offset của file \texttt{.part}; (3) \textbf{Trò chuyện nhóm (Group Chat / Multicast)}; và (4) \textbf{Giao diện TUI/GUI} nâng cao dựa trên cùng tầng mạng hiện có.
+
+\end{document}
